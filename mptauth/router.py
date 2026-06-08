@@ -46,6 +46,7 @@ def build_oauth_router(
         return response
 
     @router.get("/callback")
+    @router.get("/callback/")
     async def callback(request: Request, code: str, state: str):
         expected_state = request.cookies.get(_STATE_COOKIE)
         if not expected_state or not secrets.compare_digest(state, expected_state):

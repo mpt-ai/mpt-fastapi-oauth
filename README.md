@@ -7,7 +7,10 @@ Keycloak, Auth0, or a custom in-house IdP) by configuring its endpoints
 explicitly. After the provider redirect completes, mptauth hands the user's
 profile to a host-supplied `resolve_user` hook (so you control how/where users
 are stored) and issues its own short-lived session JWT.
-
+## Install
+```
+pip install mpt-fastapi-oauth
+```
 ## Usage
 
 ```python
