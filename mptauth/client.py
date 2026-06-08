@@ -38,7 +38,12 @@ class OAuth2Client:
                 },
                 headers={"Accept": "application/json"},
             )
-            response.raise_for_status()
+            if response.is_error:
+                raise httpx.HTTPStatusError(
+                    f"Token exchange failed ({response.status_code}): {response.text}",
+                    request=response.request,
+                    response=response,
+                )
             return response.json()
 
     async def fetch_userinfo(self, access_token: str) -> dict:

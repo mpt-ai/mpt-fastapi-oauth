@@ -1,6 +1,6 @@
 [project]
 name = "mpt-fastapi-oauth"
-version = "0.1.1"
+version = "0.1.2"
 description = "Generic OAuth2 authorization-code login for FastAPI, with pluggable user storage and JWT sessions"
 readme = "README.md"
 requires-python = ">=3.10"
